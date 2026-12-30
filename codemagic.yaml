@@ -17,5 +17,8 @@ workflows:
           cd src/CarHome
           echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
           $HOME/g/gradle-8.7/bin/gradle assembleRelease --no-daemon
+          mkdir -p $CM_BUILD_DIR/out
+          find . -name "*.apk" -exec cp {} $CM_BUILD_DIR/out/ \;
+          ls -la $CM_BUILD_DIR/out
     artifacts:
-      - src/CarHome/app/build/outputs/apk/release/*.
+      - out/*.apk
