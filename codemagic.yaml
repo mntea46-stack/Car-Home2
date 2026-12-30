@@ -1,0 +1,21 @@
+workflows:
+  carhome:
+    name: Build CarHome
+    max_build_duration: 30
+    instance_type: linux_x2
+    environment:
+      java: 17
+    scripts:
+      - name: Unzip
+        script: unzip -o CarHome.zip -d src
+      - name: Get Gradle 8.7
+        script: |
+          curl -sL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o g.zip
+          unzip -q g.zip -d $HOME/g
+      - name: Build APK
+        script: |
+          cd src/CarHome
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          $HOME/g/gradle-8.7/bin/gradle assembleRelease --no-daemon
+    artifacts:
+      - src/CarHome/app/build/outputs/apk/release/*.apk
